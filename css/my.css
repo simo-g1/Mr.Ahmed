@@ -2154,3 +2154,82 @@ body.theme-light .career-detail {
 .contact-btn:hover {
   transform: translateY(-3px);
 }
+
+/* ==================== Floating Contact Ring Animation ==================== */
+
+.floating-contact {
+  isolation: isolate;
+  box-shadow: 0 0 0 0 rgb(11 172 189 / 45%);
+  animation: contact-button-pulse 2.8s ease-out infinite;
+}
+
+.floating-contact::before,
+.floating-contact::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  border: 1px solid rgb(11 172 189 / 55%);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  animation: contact-ring 2.8s ease-out infinite;
+}
+
+.floating-contact::after {
+  animation-delay: 1.4s;
+}
+
+.floating-contact i {
+  transform-origin: center;
+  animation: contact-phone-ring 2.8s ease-in-out infinite;
+}
+
+@keyframes contact-button-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgb(11 172 189 / 0%);
+  }
+
+  12% {
+    box-shadow: 0 0 0 7px rgb(11 172 189 / 18%);
+  }
+
+  24% {
+    box-shadow: 0 0 0 0 rgb(11 172 189 / 0%);
+  }
+}
+
+@keyframes contact-ring {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+
+  75%, 100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes contact-phone-ring {
+  0%, 8%, 16%, 24%, 32%, 100% {
+    transform: rotate(0);
+  }
+
+  10%, 18%, 26% {
+    transform: rotate(-13deg);
+  }
+
+  14%, 22%, 30% {
+    transform: rotate(13deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-contact,
+  .floating-contact::before,
+  .floating-contact::after,
+  .floating-contact i {
+    animation: none;
+  }
+}
